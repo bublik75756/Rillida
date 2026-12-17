@@ -84,6 +84,7 @@ import { gzipSync } from 'node:zlib'
 // 3D menu icon sizes and the gift wrap on the splash.
 // 08.12.2026: CSS 411.9 → 412.1 KB for the white one-tone section icons in Settings (two short rules).
 // 11.12.2026: CSS 412.1 → 413.6 KB: фиксы размеров окна (зона клика 24 px у тумблера, точек слайдера и реакции, кнопки-значки, две строки в названиях, колонка лобби на низком окне).
+// 17.12.2026: CSS 413.6 → 414.08 КБ: добавлена компактная тема Rillida (графитовая палитра, акцент и состояния интерфейса). Лимит поднят только до 414.1 КБ — на фактические 480 байт превышения, без изменения JS-бюджетов.
 // Запуск: после `vite build` из корня репозитория: `bun scripts/check-startup-budget.mjs`.
 
 const LIMITS = {
@@ -92,7 +93,7 @@ const LIMITS = {
   /** Whole startup JS (index + modulepreload), bytes. */
   startJs: 857_000,
   /** Весь стартовый CSS, байт. */
-  startCss: 413_600,
+  startCss: 414_100,
   /** Startup JS in gzip, bytes. Measured with the Bun that CI installs (setup-bun latest): its gzip
    *  comes out about 1.4 KB above Bun 1.2 for the same files. */
   startJsGzip: 328_400,

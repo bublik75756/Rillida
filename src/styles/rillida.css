@@ -1,0 +1,83 @@
+/* Rillida visual identity — dark graphite surfaces with a cool violet accent. */
+:root {
+  --m-bg: #0c0e14;
+  --m-surface: #141722;
+  --m-surface-2: #1b2030;
+  --m-raised: #22283a;
+  --m-inset: #090b10;
+  --m-border: rgba(190, 198, 230, .09);
+  --m-border-strong: rgba(190, 198, 230, .17);
+  --m-fg: #f1f3fb;
+  --m-fg-muted: rgba(232, 236, 250, .78);
+  --m-fg-subtle: rgba(210, 218, 242, .62);
+  --m-fg-faint: rgba(190, 200, 230, .43);
+  --m-accent: #9a83ff;
+  --m-accent-hover: #b09fff;
+  --m-accent-fg: #fff;
+  --m-accent-rgb: 154, 131, 255;
+  --m-grad: linear-gradient(135deg, #7662f5 0%, #a48cff 100%);
+  --m-accent-soft: rgba(154, 131, 255, .14);
+  --m-accent-glow: 0 8px 26px rgba(125, 99, 255, .20);
+  --m-success: #69d6a5;
+  --m-success-soft: rgba(105, 214, 165, .13);
+  --m-r-md: 16px;
+  --m-r-card: 16px;
+  --m-shadow-md: 0 10px 28px rgba(0, 0, 0, .24);
+  --m-shadow-lg: 0 24px 64px rgba(0, 0, 0, .48);
+}
+body {
+  background:
+    radial-gradient(ellipse at 82% -18%, rgba(119, 96, 238, .10), transparent 42%),
+    var(--m-bg);
+}
+.window { background: transparent; }
+.titlebar {
+  background: rgba(12, 14, 20, .92);
+  border-bottom: 1px solid var(--m-border);
+  backdrop-filter: blur(18px);
+}
+.tb-center { gap: 10px; }
+.rillida-mark {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--m-grad);
+  box-shadow: 0 4px 14px rgba(125, 99, 255, .28);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -.08em;
+}
+.tb-name {
+  color: #f3f1ff;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .16em;
+}
+.sidebar {
+  background: linear-gradient(180deg, rgba(24, 28, 42, .98), rgba(17, 20, 30, .98));
+  border: 1px solid var(--m-border);
+  box-shadow: var(--m-shadow-md);
+}
+.nav-item { transition: background-color 160ms ease, color 160ms ease, transform 160ms ease; }
+.nav-item:hover { transform: translateX(2px); }
+.btn.primary, .btn.lg.primary {
+  box-shadow: 0 7px 22px rgba(125, 99, 255, .20);
+}
+.btn.primary:hover, .btn.lg.primary:hover {
+  filter: brightness(1.08);
+}
+:where(.build-card, .mr-card, .hub-tile, .server-card, .setting-card) {
+  border-color: var(--m-border);
+}
+:where(input, textarea, select):focus-visible,
+:where(button, [role="button"]):focus-visible {
+  outline: 2px solid rgba(170, 151, 255, .85);
+  outline-offset: 2px;
+}
+::selection { background: rgba(154, 131, 255, .32); }
+@media (prefers-reduced-motion: reduce) {
+  .nav-item { transition: none; }
+}

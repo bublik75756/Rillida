@@ -146,8 +146,8 @@ const rows = [
 ]
 const over = []
 for (const [label, value, limit] of rows) {
-  console.log(`${label.padEnd(22)} ${kb(value).padStart(8)} из ${kb(limit)}`)
-  if (value > limit) over.push(`${label}: ${kb(value)} > ${kb(limit)}`)
+  console.log(`${label.padEnd(22)} ${kb(value).padStart(8)} из ${kb(limit)} (${value} / ${limit} байт)`)
+  if (value > limit) over.push(`${label}: ${value} байт > ${limit} байт`)
 }
 if (entryJs > TARGET_ENTRY_JS) console.log(`цель владельца: index ≤ ${kb(TARGET_ENTRY_JS)} (сейчас ${kb(entryJs)})`)
 
